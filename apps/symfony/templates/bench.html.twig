@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><head><title>Items</title></head><body>
+<table>
+<tr><th>id</th><th>name</th><th>price</th></tr>
+{% for item in items %}
+<tr><td>{{ item.id }}</td><td>{{ item.name }}</td><td>{{ item.price|number_format(2) }}</td></tr>
+{% endfor %}
+</table>
+</body></html>

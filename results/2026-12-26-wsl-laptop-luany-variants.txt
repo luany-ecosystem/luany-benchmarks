@@ -1,0 +1,18 @@
+luany-b json 2170.49 38 0 45.92MiB
+luany-b db 1096.11 60 0 46.48MiB
+luany-b view 1325.19 54 0 46.75MiB
+luany-c json 3257.99 24 0 53.33MiB
+luany-c db 837.45 104 0 54.96MiB
+luany-c view 992.42 70 0 55.44MiB
+luany-d json 5296.75 20 0 60.09MiB
+luany-d db 3316.73 36 0 63.48MiB
+luany-d view 3219.68 35 0 64.21MiB
+# repeat of B and C on /db and /view, 2 more rounds (same machine, same day) — run-to-run noise is about ±20%:
+luany-b db 1393.08 39 0 44.8MiB
+luany-b view 1199.46 65 0 44.8MiB
+luany-c db 1489.24 63 0 41.76MiB
+luany-c view 1386.75 48 0 42.24MiB
+luany-b db 1166.60 83 0 42.77MiB
+luany-b view 1386.28 50 0 43.28MiB
+luany-c db 1498.20 39 0 41.6MiB
+luany-c view 1184.81 86 0 41.98MiB
