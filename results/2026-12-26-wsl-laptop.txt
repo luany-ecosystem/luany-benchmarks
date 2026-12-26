@@ -1,0 +1,17 @@
+# 2026-12-26T18:59:16Z · 16 CPUs host · server CPUs 0-3 · client CPU 8 · 15s x3 · 32 connections
+# app endpoint req/s p99_ms non2xx server_memory
+php json 5462.63 18 0 38.21MiB
+php db 1187.62 76 0 39MiB
+php view 1306.91 52 0 38.96MiB
+slim json 2248.56 37 0 40MiB
+slim db 1176.37 61 0 40.48MiB
+slim view 1212.77 67 0 40.73MiB
+luany json 961.21 70 0 151.1MiB
+luany db 728.66 97 0 206.4MiB
+luany view 595.64 122 0 252.1MiB
+symfony json 1460.79 54 0 51.39MiB
+symfony db 777.78 132 0 52.22MiB
+symfony view 771.00 103 0 54.06MiB
+laravel json 373.39 365 0 108.4MiB
+laravel db 199.41 972 0 141.9MiB
+laravel view 201.92 1009 0 168.5MiB

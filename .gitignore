@@ -1,3 +1,8 @@
 /vendor/
+apps/*/vendor/
+apps/luany-b/
+apps/luany-c/
+apps/luany-d/
+data/bench.sqlite
 .DS_Store
 Thumbs.db
