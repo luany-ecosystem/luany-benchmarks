@@ -1,0 +1,6 @@
+luany-d json 6706.91 14 0 46.64MiB
+luany-d db 5836.66 13 0 50.07MiB
+luany-d view 1728.96 80 0 50.52MiB
+# repeat of /view right after, same server (noise):
+luany-d view 2509.33
+luany-d view 2851.43

@@ -14,7 +14,7 @@ class BenchController extends Controller
 
     public function db(): Response
     {
-        $row = (new QueryBuilder(app('connection')))->table('items')->where('id', '=', random_int(1, 10000))->first();
+        $row = (new QueryBuilder(app('connection')))->table('items')->where('id', random_int(1, 10000))->first();
 
         return Response::json($row);
     }

@@ -1,0 +1,18 @@
+# 2026-12-27T12:30:14Z · 16 CPUs host · server CPUs 0-3 · client CPU 8 · 15s x3 · 32 connections
+# app endpoint req/s p99_ms non2xx server_memory
+php json 5238.64 25 0 37.49MiB
+php db 1136.00 126 0 38.69MiB
+php view 1386.25 70 0 38.71MiB
+slim json 2593.95 37 0 41.27MiB
+slim db 1389.82 57 0 41.63MiB
+slim view 1379.71 49 0 42.77MiB
+luany json 2806.40 35 0 41.33MiB
+luany db 1271.40 49 0 41.73MiB
+luany view 1302.71 51 0 42.45MiB
+symfony json 1481.53 50 0 45.94MiB
+symfony db 872.91 86 0 47.62MiB
+symfony view 801.40 88 0 49.55MiB
+# laravel: measured right after, in a second run.sh call (its storage dirs were missing from the repo, fixed in this commit)
+laravel json 452.53 328 0 120.2MiB
+laravel db 290.16 659 0 162.5MiB
+laravel view 213.55 1152 0 184MiB
