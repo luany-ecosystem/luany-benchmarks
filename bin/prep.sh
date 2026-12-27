@@ -19,7 +19,7 @@ ENV
     mkdir -p storage/sessions storage/cache/views storage/logs
     composer install -q --no-interaction --no-dev -o --classmap-authoritative
     composer global require -q --no-interaction luany/cli
-    "$(composer global config bin-dir --absolute 2>/dev/null)/luany" route:cache >/dev/null
+    "$(composer global config bin-dir --absolute 2>/dev/null)/luany" optimize >/dev/null
     rm -rf storage/cache/views/* storage/sessions/*
     ;;
   laravel)

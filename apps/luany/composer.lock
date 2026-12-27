@@ -277,16 +277,16 @@
         },
         {
             "name": "luany/database",
-            "version": "v1.9.0",
+            "version": "v1.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/luany-ecosystem/luany-database.git",
-                "reference": "e1527136aa63c4bb1201e26b8c2b5dac2fb600f6"
+                "reference": "be0aed7716b0e1110809502ba545dada356048d3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/luany-ecosystem/luany-database/zipball/e1527136aa63c4bb1201e26b8c2b5dac2fb600f6",
-                "reference": "e1527136aa63c4bb1201e26b8c2b5dac2fb600f6",
+                "url": "https://api.github.com/repos/luany-ecosystem/luany-database/zipball/be0aed7716b0e1110809502ba545dada356048d3",
+                "reference": "be0aed7716b0e1110809502ba545dada356048d3",
                 "shasum": ""
             },
             "require": {
@@ -328,22 +328,22 @@
             ],
             "support": {
                 "issues": "https://github.com/luany-ecosystem/luany-database/issues",
-                "source": "https://github.com/luany-ecosystem/luany-database/tree/v1.9.0"
+                "source": "https://github.com/luany-ecosystem/luany-database/tree/v1.10.0"
             },
-            "time": "2026-11-22T14:47:18+00:00"
+            "time": "2026-12-27T09:33:08+00:00"
         },
         {
             "name": "luany/framework",
-            "version": "v1.14.1",
+            "version": "v1.15.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/luany-ecosystem/luany-framework.git",
-                "reference": "3ef5fa51ac1db13596aeb7f0e1d53d64ca5ede2f"
+                "reference": "2e9a9279108742f9b0c1335ce712efa1a8792c17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/luany-ecosystem/luany-framework/zipball/3ef5fa51ac1db13596aeb7f0e1d53d64ca5ede2f",
-                "reference": "3ef5fa51ac1db13596aeb7f0e1d53d64ca5ede2f",
+                "url": "https://api.github.com/repos/luany-ecosystem/luany-framework/zipball/2e9a9279108742f9b0c1335ce712efa1a8792c17",
+                "reference": "2e9a9279108742f9b0c1335ce712efa1a8792c17",
                 "shasum": ""
             },
             "require": {
@@ -392,9 +392,9 @@
             ],
             "support": {
                 "issues": "https://github.com/luany-ecosystem/luany-framework/issues",
-                "source": "https://github.com/luany-ecosystem/luany-framework/tree/v1.14.1"
+                "source": "https://github.com/luany-ecosystem/luany-framework/tree/v1.15.0"
             },
-            "time": "2026-12-12T16:37:57+00:00"
+            "time": "2026-12-27T09:31:52+00:00"
         },
         {
             "name": "luany/lte",
