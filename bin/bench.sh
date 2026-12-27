@@ -1,5 +1,5 @@
 #!/bin/bash
-# bench.sh <label> <port> [endpoints...]
+# bench.sh <label> <port> [endpoints...]   (CONTAINER=name when it is not bench-<label>)
 # For each endpoint: 2000 warm-up requests, then the median of 3 runs of $DURATION s (default 15),
 # $CONNECTIONS keep-alive connections (default 32). ab runs in a container pinned to CPU $CLIENT_CPU (default 8).
 # Output: <label> <endpoint> <req/s> <p99 ms> <non-2xx> <server memory>
@@ -17,6 +17,6 @@ for ep in $eps; do
     res+=("$rps ${p99:-?} ${bad:-0}")
   done
   med=$(printf '%s\n' "${res[@]}" | sort -n | sed -n 2p)
-  mem=$(docker stats --no-stream --format '{{.MemUsage}}' "bench-$label" 2>/dev/null | cut -d/ -f1 | tr -d ' ')
+  mem=$(docker stats --no-stream --format '{{.MemUsage}}' "${CONTAINER:-bench-$label}" 2>/dev/null | cut -d/ -f1 | tr -d ' ')
   echo "$label $ep $med ${mem:-?}"
 done

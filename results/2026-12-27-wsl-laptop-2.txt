@@ -1,0 +1,24 @@
+# 2026-12-27T15:07:24Z · 16 CPUs host · server CPUs 0-3 · client CPU 8 · 15s x3 · 32 connections
+# app endpoint req/s p99_ms non2xx server_memory
+php json 7391.76 11 0 37.47MiB
+php db 914.85 129 0 38.53MiB
+php view 1665.06 42 0 38.56MiB
+slim json 3831.42 19 0 40.52MiB
+slim db 1445.66 54 0 40.21MiB
+slim view 1547.98 41 0 40.69MiB
+luany json 3205.08 30 0 40.77MiB
+luany db 1497.14 45 0 41.35MiB
+luany view 1414.01 55 0 42.57MiB
+luany-worker json 5768.92 22 0 ?
+luany-worker db 1249.14 75 0 ?
+luany-worker view 3476.62 30 0 ?
+symfony json 1129.14 95 0 45.98MiB
+symfony db 784.67 102 0 47.19MiB
+symfony view 691.45 95 0 48.85MiB
+laravel json 179.22 636 0 86.22MiB
+laravel db 157.81 761 0 113.7MiB
+laravel view 151.83 926 0 138.7MiB
+# repeat of luany-worker right after, same server (the db figure above was a one-off dip: three 8 s checks gave 3241, 3554, 3275):
+luany-worker json 4223.83 30 0 48.88MiB
+luany-worker db 3417.49 34 0 50.52MiB
+luany-worker view 4077.19 22 0 51.38MiB

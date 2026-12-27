@@ -18,7 +18,7 @@ and open an issue if a framework is configured unfairly.
 |---|---|---|---|---|
 | [`php`](apps/php) | PHP 8.3 | PDO | plain PHP | no framework, the ceiling |
 | [`slim`](apps/slim) | Slim 4.16 | PDO | slim/php-view | micro-framework |
-| [`luany`](apps/luany) | luany/framework 1.15 | QueryBuilder | LTE | skeleton as shipped |
+| [`luany`](apps/luany) | luany/framework 1.16 | QueryBuilder | LTE | skeleton as shipped; measured classic and in worker mode |
 | [`symfony`](apps/symfony) | Symfony 7.4 | Doctrine DBAL | Twig | |
 | [`laravel`](apps/laravel) | Laravel 13.49 | Query builder | Blade | `web` route group |
 
@@ -34,24 +34,27 @@ The Laravel routes start a session by default (file driver). Luany (since 1.15),
 The server is pinned to 4 CPUs and 1 GB. The client (`ab`, in a container) runs on a separate CPU.
 Each endpoint gets 2 000 warm-up requests, then the median of 3 runs of 15 s with 32 keep-alive connections.
 
-## Results — 2026-12-27
+## Results — 2026-12-27 (second run)
 
 Requests per second, higher is better. Laptop, WSL2 + Docker 29, 16 CPUs (4 for the server).
 Absolute numbers depend on the machine. **Compare the ratios.**
 
 | | `/json` | `/db` | `/view` |
 |---|---:|---:|---:|
-| PHP, no framework | 5 239 | 1 136 | 1 386 |
-| **Luany 1.15** | **2 806** | **1 271** | **1 303** |
-| Slim 4 | 2 594 | 1 390 | 1 380 |
-| Symfony 7.4 | 1 482 | 873 | 801 |
-| Laravel 13 | 453 | 290 | 214 |
+| PHP, no framework | 7 392 | 915 | 1 665 |
+| **Luany 1.16, worker mode** | **4 224 – 5 769** | **3 417** | **3 477 – 4 077** |
+| Slim 4 | 3 831 | 1 446 | 1 548 |
+| **Luany 1.16** | **3 205** | **1 497** | **1 414** |
+| Symfony 7.4 | 1 129 | 785 | 691 |
+| Laravel 13 | 179 | 158 | 152 |
 
-Repeated runs on this machine vary by about ±20%, so Luany and Slim are level on `/db` and `/view`. The Laravel
-numbers include writing a session file on every request: `ab` sends no cookies, so each request is a new visitor,
-which is also what bots and API clients look like.
+- **Two measurements for worker mode.** The run gave 5 769 / 1 249 / 3 477. Three short checks right after gave 3 241, 3 554 and 3 275 on `/db`, so the 1 249 was a one-off dip. A full repeat gave 4 224 / 3 417 / 4 077, which is the `/db` figure above. The table shows both where they differ. Both are in the raw file.
+- **Classic mode:** Luany and Slim are level within the noise.
+- **Worker mode:** Luany serves the same Luany app from memory: 1.1–1.5× Slim on `/json` and about 2.4× on `/db` and `/view`. On `/db` and `/view` it beats plain PHP, which pays for its bootstrap on every request.
+- **Noise:** runs on this machine vary by about ±20%, and more on this day. The plain PHP `/json` gave 5 239 in the first run on the same day and 7 392 here.
+- **Laravel** includes writing a session file on every request: `ab` sends no cookies, so each request is a new visitor, which is also what bots and API clients look like.
 
-Raw output: [`results/`](results).
+Raw output: [`results/2026-12-27-wsl-laptop-2.txt`](results/2026-12-27-wsl-laptop-2.txt). The first run of the day (Luany 1.15, classic only) is in [`results/2026-12-27-wsl-laptop.txt`](results/2026-12-27-wsl-laptop.txt).
 
 ### From Luany 1.14 to 1.15
 
@@ -70,18 +73,11 @@ Laravel. It found two costs, both removed in luany/framework 1.15 and luany/cli 
 
 1.15 is within the noise of the hand-made variants, so the improvement shipped as measured.
 
-### Worker mode (experiment)
+### Worker mode
 
-[`bin/luany-variants.sh`](bin/luany-variants.sh) runs the production build of 1.15 in FrankenPHP worker mode:
-it boots once and serves every request from memory, through a naive loop
-([`experiments/luany-worker.php`](experiments/luany-worker.php)).
+Since luany/framework 1.16, `public/index.php` hands over to `Worker::run()` when FrankenPHP runs it as a worker. The app boots once and serves every request from memory. After each request `Kernel::reset()` forgets what the request left behind (logged-in user, session, locale, template stacks), and `StateLeakDetector` proves it in the framework, skeleton and starter test suites. `bin/run.sh` measures the same Luany build both ways.
 
-| Luany | `/json` | `/db` | `/view` |
-|---|---:|---:|---:|
-| D — 1.15 + worker mode (naive) | **6 707** | **5 837** | 1 729 – 2 851 |
-
-On `/view` the official run gave 1 729, and two repeats right after gave 2 509 and 2 851, hence the range.
-**Not safe to use:** sessions stop persisting in this mode. Worker mode needs per-request state resets before it ships.
+The naive loop measured on 2026-12-26 and in the first run of 2026-12-27 (6 707 / 5 837 / 1 729–2 851 req/s) was faster on `/json` but broke sessions. The shipped worker resets the state after every request and keeps sessions and logins correct.
 
 ## Run it
 
@@ -90,9 +86,8 @@ Under WSL, clone into the Linux filesystem (`~/…`), **not** `/mnt/c`: mounted 
 
 ```bash
 git clone https://github.com/luany-ecosystem/luany-benchmarks.git && cd luany-benchmarks
-bin/run.sh                  # all apps, ~15 min → results/<date>-<host>.txt
+bin/run.sh                  # all apps (Luany classic and worker), ~25 min → results/<date>-<host>.txt
 bin/run.sh luany slim       # some apps
-bin/luany-variants.sh       # the Luany worker-mode experiment (after bin/run.sh luany)
 ```
 
 Settings (environment variables):
@@ -115,7 +110,6 @@ bin/prep.sh           production build of one app (runs inside the runtime conta
 bin/serve.sh          start one app on 127.0.0.1:<port>
 bin/bench.sh          measure one running app
 bin/run.sh            everything, one app at a time
-bin/luany-variants.sh Luany worker-mode experiment (D)
 data/make-db.php      creates data/bench.sqlite
 results/              raw results, one file per run
 ```
