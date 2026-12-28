@@ -13,4 +13,7 @@
 <tr><td>{{ $item['id'] }}</td><td>{{ $item['name'] }}</td><td>{{ number_format((float) $item['price'], 2) }}</td></tr>
 @endforeach
 </table>
+@if($form)
+<form method="post" action="/newsletter">@csrf<input name="email"><button>Subscribe</button></form>
+@endif
 @endsection

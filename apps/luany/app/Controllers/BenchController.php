@@ -31,17 +31,24 @@ class BenchController extends Controller
     public static int $renders = 0;
 
     /** A typical listing: a page of items, the total and a "most expensive" box, in the skeleton layout. */
-    public function shop(int $n): string
+    public function shop(int $n, bool $form = false): string
     {
         self::$renders++;
         $items = fn (): QueryBuilder => (new QueryBuilder(app('connection')))->table('items');
 
         return view('shop', [
             'n'     => $n,
+            'form'  => $form,
             'items' => $items()->where('id', '>', $n * 20)->orderBy('id')->limit(20)->get(),
             'total' => $items()->count(),
             'top'   => $items()->orderBy('price', 'desc')->limit(5)->get(),
         ]);
+    }
+
+    /** The same listing with a form: its CSRF token needs the visitor's session. */
+    public function form(int $n): string
+    {
+        return $this->shop($n, true);
     }
 
     /** A trivial page: 20 rows from one query, no layout and no session. */

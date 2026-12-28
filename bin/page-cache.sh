@@ -14,13 +14,13 @@ export DURATION=${DURATION:-5}
 {
   echo "# $(date -u +%FT%TZ) · server CPUs ${SERVER_CPUS:-0-3} · client CPU ${CLIENT_CPU:-8}"
   docker run --rm --cpuset-cpus="${SERVER_CPUS:-0-3}" --memory=1g -v "$PWD/apps/luany:/app" -v "$PWD/data:/bench:ro" -v "$PWD/bin/page-cache.php:/page-cache.php:ro" \
-    luany-bench-runtime php -d opcache.enable_cli=1 /page-cache.php $PAGE_CACHE_ARGS
+    luany-bench-runtime php -d opcache.enable_cli=1 /page-cache.php
   clean
   echo "# HTTP, new visitors, ${DURATION}s x3, ${CONNECTIONS:-32} connections: app endpoint req/s p99_ms non2xx server_memory"
   bin/serve.sh luany 8101
-  CONTAINER=bench-luany bin/bench.sh luany 8101 shop/7 shop-cached/7
+  CONTAINER=bench-luany bin/bench.sh luany 8101 shop/7 shop-cached/7 form/7 form-cached/7
   bin/serve.sh luany 8101 public/index.php
-  CONTAINER=bench-luany bin/bench.sh luany-worker 8101 shop/7 shop-cached/7
+  CONTAINER=bench-luany bin/bench.sh luany-worker 8101 shop/7 shop-cached/7 form/7 form-cached/7
 } | tee "$out"
 docker rm -f bench-luany >/dev/null
 clean

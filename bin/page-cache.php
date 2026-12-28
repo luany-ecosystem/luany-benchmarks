@@ -36,16 +36,15 @@ $run = static function (string $uri, ?string $session) use ($kernel): array {
 
 $cases = [
     // label, uri, visitor (known = has a session, new = no cookie), expects a session, expects the cache
-    ['listing  rendered    known visitor', '/shop/7', 'known', true, false],
-    ['listing  from cache  known visitor', '/shop-cached/7', 'known', true, true],
-    ['listing  rendered    new visitor', '/shop/7', 'new', true, false],
-    ['listing  from cache  new visitor', '/shop-cached/7', 'new', true, true],
-    ['trivial  rendered    no session', '/items/7', 'new', false, false],
-    ['trivial  from cache  no session', '/items-cached/7', 'new', false, true],
+    ['listing    rendered', '/shop/7', 'new', false, false],
+    ['listing    from cache', '/shop-cached/7', 'new', false, true],
+    ['with form  rendered', '/form/7', 'known', true, false],
+    ['with form  from cache', '/form-cached/7', 'known', true, true],
+    ['trivial    rendered', '/items/7', 'new', false, false],
+    ['trivial    from cache', '/items-cached/7', 'new', false, true],
 ];
-$withSession = !in_array('--no-session', $argv, true); // the layout no longer opens one
 
-[, $known] = $run('/shop/7', null);
+[, $known] = $run('/form/7', null);
 $n = 1000;
 $rounds = 3;
 $times = [];
@@ -58,7 +57,7 @@ for ($round = 0; $round < $rounds; $round++) { // interleaved, so a slow moment 
         $before = BenchController::$renders;
         for ($i = 0; $i < $n; $i++) {
             [$times[$c][], $id] = $run($uri, $cookie);
-            if (($id !== null) !== ($session && $withSession)) {
+            if (($id !== null) !== $session) {
                 throw new RuntimeException("{$label}: session " . ($id === null ? 'not opened' : 'opened'));
             }
         }
@@ -76,5 +75,5 @@ foreach ($cases as $c => [$label]) {
     $p50[$c] = $times[$c][intdiv($total, 2)] / 1000;
     $out .= sprintf("%-38s p50 %8.1f   p90 %8.1f\n", $label, $p50[$c], $times[$c][intdiv($total * 9, 10)] / 1000);
 }
-$out .= sprintf("faster from the cache: listing %.1f× (known) %.1f× (new), trivial %.1f×\n", $p50[0] / $p50[1], $p50[2] / $p50[3], $p50[4] / $p50[5]);
+$out .= sprintf("faster from the cache: listing %.1f×, with a form %.1f×, trivial %.1f×\n", $p50[0] / $p50[1], $p50[2] / $p50[3], $p50[4] / $p50[5]);
 echo $out;

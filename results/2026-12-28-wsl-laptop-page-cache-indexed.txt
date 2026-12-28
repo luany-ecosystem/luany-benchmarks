@@ -1,0 +1,62 @@
+# Luany 1.18 (before its release), three runs on the same day. The query has an index since this run.
+# Other programs were running during runs 1 and 2.
+
+## Run 1
+# 2026-12-28T12:06:42Z · server CPUs 0-3 · client CPU 8
+# in-process, 3 × 1000 requests per case · µs
+listing    rendered                    p50    128.6   p90    172.2
+listing    from cache                  p50     30.2   p90     40.6
+with form  rendered                    p50    278.2   p90    589.8
+with form  from cache                  p50    106.4   p90    263.0
+trivial    rendered                    p50     66.2   p90     85.7
+trivial    from cache                  p50     29.6   p90     39.7
+faster from the cache: listing 4.3×, with a form 2.6×, trivial 2.2×
+# HTTP, new visitors, 5s x3, 32 connections: app endpoint req/s p99_ms non2xx server_memory
+luany shop/7 744.68 88 0 43.3MiB
+luany shop-cached/7 1781.90 48 0 42.73MiB
+luany form/7 781.05 62 0 69.41MiB
+luany form-cached/7 1251.88 46 0 122.3MiB
+luany-worker shop/7 2384.46 31 0 51.73MiB
+luany-worker shop-cached/7 2992.13 25 0 48.32MiB
+luany-worker form/7 887.41 94 0 106.6MiB
+luany-worker form-cached/7 1032.75 55 0 140.4MiB
+
+## Run 2
+# 2026-12-28T12:10:50Z · server CPUs 0-3 · client CPU 8
+# in-process, 3 × 1000 requests per case · µs
+listing    rendered                    p50    215.8   p90    400.0
+listing    from cache                  p50     45.9   p90     68.3
+with form  rendered                    p50    568.2   p90   1049.1
+with form  from cache                  p50    200.0   p90    425.6
+trivial    rendered                    p50    130.4   p90    196.2
+trivial    from cache                  p50     45.3   p90     72.7
+faster from the cache: listing 4.7×, with a form 2.8×, trivial 2.9×
+# HTTP, new visitors, 5s x3, 32 connections: app endpoint req/s p99_ms non2xx server_memory
+luany shop/7 578.36 140 0 42.81MiB
+luany shop-cached/7 1635.34 49 0 42.72MiB
+luany form/7 513.96 116 0 61.32MiB
+luany form-cached/7 871.20 86 0 92.86MiB
+luany-worker shop/7 2247.79 39 0 50.65MiB
+luany-worker shop-cached/7 2520.57 37 0 48.55MiB
+luany-worker form/7 594.62 129 0 86.48MiB
+luany-worker form-cached/7 1634.66 45 0 140.3MiB
+
+## Run 3
+# 2026-12-28T12:14:46Z · server CPUs 0-3 · client CPU 8
+# in-process, 3 × 1000 requests per case · µs
+listing    rendered                    p50    163.9   p90    416.8
+listing    from cache                  p50     32.2   p90    253.8
+with form  rendered                    p50    379.3   p90   1133.3
+with form  from cache                  p50    139.0   p90    385.0
+trivial    rendered                    p50    103.8   p90    189.6
+trivial    from cache                  p50     36.0   p90     57.0
+faster from the cache: listing 5.1×, with a form 2.7×, trivial 2.9×
+# HTTP, new visitors, 5s x3, 32 connections: app endpoint req/s p99_ms non2xx server_memory
+luany shop/7 648.47 152 0 43.31MiB
+luany shop-cached/7 2093.59 34 0 42.4MiB
+luany form/7 550.78 126 0 61.3MiB
+luany form-cached/7 1684.98 34 0 115.2MiB
+luany-worker shop/7 3017.67 21 0 50.34MiB
+luany-worker shop-cached/7 3741.75 19 0 48.52MiB
+luany-worker form/7 1604.14 43 0 124.2MiB
+luany-worker form-cached/7 808.37 108 0 146.9MiB
