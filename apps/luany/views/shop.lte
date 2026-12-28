@@ -1,0 +1,16 @@
+@extends('layouts.main')
+@section('title', 'Shop, page ' . $n)
+@section('content')
+<h1>Items, page {{ $n }} of {{ ceil($total / 20) }}</h1>
+<aside><h2>Most expensive</h2><ul>
+@foreach($top as $item)
+<li>{{ $item['name'] }}: {{ number_format((float) $item['price'], 2) }}</li>
+@endforeach
+</ul></aside>
+<table>
+<tr><th>id</th><th>name</th><th>price</th></tr>
+@foreach($items as $item)
+<tr><td>{{ $item['id'] }}</td><td>{{ $item['name'] }}</td><td>{{ number_format((float) $item['price'], 2) }}</td></tr>
+@endforeach
+</table>
+@endsection
