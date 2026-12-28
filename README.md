@@ -81,27 +81,30 @@ The naive loop measured on 2026-12-26 and in the first run of 2026-12-27 (6 707 
 
 ### Page cache
 
-Since luany/framework 1.17, a route marked `->cache(ttl: …)` is served from the cache until the data it shows changes. `bin/page-cache.sh` measures the same pages with and without it (2026-12-28, Luany 1.17).
+Since luany/framework 1.17, a route marked `->cache(ttl: …)` is served from the cache until the data it shows changes. `bin/page-cache.sh` measures the same pages with and without it (2026-12-28, Luany 1.18, three runs).
+
+> **Correction.** This section first said "about 30×" and "about 140×". Those figures came from a mistake in the benchmark: the listing sorted 10 000 rows by a column without an index. The table has one now, and these are the figures to use.
 
 Time inside the application, median of 3 × 1 000 requests:
 
 | Page | Rendered | From the cache | |
 |---|---:|---:|---:|
-| Listing: 3 queries, skeleton layout (its CSRF token opens a session) | 3.0 ms | 100 µs | about 30× |
-| The same without the token in the layout | 2.8 ms | 20 µs | about 140× |
-| Trivial: 20 rows from one query, no layout | 130 µs | 18 µs | about 6–7× |
+| Listing: 3 queries, skeleton layout | 129 – 216 µs | 30 – 46 µs | 4 – 5× |
+| The same with a form (its CSRF token opens the visitor's session) | 278 – 568 µs | 106 – 200 µs | about 2.7× |
+| Trivial: 20 rows from one query, no layout | 66 – 130 µs | 30 – 45 µs | 2 – 3× |
 
-Over HTTP, requests per second for the listing, every request a new visitor:
+Over HTTP, requests per second, every request a new visitor:
 
-| | Rendered | From the cache |
-|---|---:|---:|
-| Classic | 393 – 451 | 1 049 – 1 381 |
-| Worker | 328 – 621 | 1 368 – 1 585 |
-| Classic, no token in the layout | 544 | 2 633 |
-| Worker, no token in the layout | 512 | 4 006 |
+| | Rendered | From the cache | Gain in each run |
+|---|---:|---:|---:|
+| Listing, classic | 578 – 745 | 1 635 – 2 094 | 2.4 – 3.2× |
+| Listing, worker | 2 248 – 3 018 | 2 521 – 3 742 | 1.1 – 1.3× |
+| With a form, classic | 514 – 781 | 871 – 1 685 | 1.6 – 3.1× |
+| With a form, worker | 595 – 1 604 | 808 – 1 635 | 0.5 – 2.7× |
 
-- One of five in-process runs measured the session at about 250 µs instead of 100. It is in the raw file: [`results/2026-12-28-wsl-laptop-page-cache.txt`](results/2026-12-28-wsl-laptop-page-cache.txt).
-- The rows without the token were measured once.
+- **The more a page costs to render, the more it gains.** A listing with indexed queries is already cheap in worker mode.
+- With a form, each new visitor gets a session file, and writing it dominates. In worker mode the runs disagree so much that they show no reliable gain.
+- Raw output: [`results/2026-12-28-wsl-laptop-page-cache-indexed.txt`](results/2026-12-28-wsl-laptop-page-cache-indexed.txt).
 - The comparison table at the top does not use the page cache, and still shows Luany 1.16.
 
 ## Run it
@@ -113,7 +116,7 @@ Under WSL, clone into the Linux filesystem (`~/…`), **not** `/mnt/c`: mounted 
 git clone https://github.com/luany-ecosystem/luany-benchmarks.git && cd luany-benchmarks
 bin/run.sh                  # all apps (Luany classic and worker), ~25 min → results/<date>-<host>.txt
 bin/run.sh luany slim       # some apps
-bin/page-cache.sh           # Luany's page cache, ~3 min
+bin/page-cache.sh           # Luany's page cache, ~4 min
 ```
 
 Settings (environment variables):
