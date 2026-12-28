@@ -18,7 +18,7 @@ and open an issue if a framework is configured unfairly.
 |---|---|---|---|---|
 | [`php`](apps/php) | PHP 8.3 | PDO | plain PHP | no framework, the ceiling |
 | [`slim`](apps/slim) | Slim 4.16 | PDO | slim/php-view | micro-framework |
-| [`luany`](apps/luany) | luany/framework 1.16 | QueryBuilder | LTE | skeleton as shipped; measured classic and in worker mode |
+| [`luany`](apps/luany) | luany/framework 1.17 | QueryBuilder | LTE | skeleton as shipped; measured classic and in worker mode |
 | [`symfony`](apps/symfony) | Symfony 7.4 | Doctrine DBAL | Twig | |
 | [`laravel`](apps/laravel) | Laravel 13.49 | Query builder | Blade | `web` route group |
 
@@ -79,6 +79,31 @@ Since luany/framework 1.16, `public/index.php` hands over to `Worker::run()` whe
 
 The naive loop measured on 2026-12-26 and in the first run of 2026-12-27 (6 707 / 5 837 / 1 729–2 851 req/s) was faster on `/json` but broke sessions. The shipped worker resets the state after every request and keeps sessions and logins correct.
 
+### Page cache
+
+Since luany/framework 1.17, a route marked `->cache(ttl: …)` is served from the cache until the data it shows changes. `bin/page-cache.sh` measures the same pages with and without it (2026-12-28, Luany 1.17).
+
+Time inside the application, median of 3 × 1 000 requests:
+
+| Page | Rendered | From the cache | |
+|---|---:|---:|---:|
+| Listing: 3 queries, skeleton layout (its CSRF token opens a session) | 3.0 ms | 100 µs | about 30× |
+| The same without the token in the layout | 2.8 ms | 20 µs | about 140× |
+| Trivial: 20 rows from one query, no layout | 130 µs | 18 µs | about 6–7× |
+
+Over HTTP, requests per second for the listing, every request a new visitor:
+
+| | Rendered | From the cache |
+|---|---:|---:|
+| Classic | 393 – 451 | 1 049 – 1 381 |
+| Worker | 328 – 621 | 1 368 – 1 585 |
+| Classic, no token in the layout | 544 | 2 633 |
+| Worker, no token in the layout | 512 | 4 006 |
+
+- One of five in-process runs measured the session at about 250 µs instead of 100. It is in the raw file: [`results/2026-12-28-wsl-laptop-page-cache.txt`](results/2026-12-28-wsl-laptop-page-cache.txt).
+- The rows without the token were measured once.
+- The comparison table at the top does not use the page cache, and still shows Luany 1.16.
+
 ## Run it
 
 Requirements: Docker, about 2 GB of disk, and a CPU with at least 9 cores, or set `SERVER_CPUS` / `CLIENT_CPU`.
@@ -88,6 +113,7 @@ Under WSL, clone into the Linux filesystem (`~/…`), **not** `/mnt/c`: mounted 
 git clone https://github.com/luany-ecosystem/luany-benchmarks.git && cd luany-benchmarks
 bin/run.sh                  # all apps (Luany classic and worker), ~25 min → results/<date>-<host>.txt
 bin/run.sh luany slim       # some apps
+bin/page-cache.sh           # Luany's page cache, ~3 min
 ```
 
 Settings (environment variables):
@@ -110,6 +136,7 @@ bin/prep.sh           production build of one app (runs inside the runtime conta
 bin/serve.sh          start one app on 127.0.0.1:<port>
 bin/bench.sh          measure one running app
 bin/run.sh            everything, one app at a time
+bin/page-cache.sh     Luany's page cache: in-process (page-cache.php) and over HTTP
 data/make-db.php      creates data/bench.sqlite
 results/              raw results, one file per run
 ```

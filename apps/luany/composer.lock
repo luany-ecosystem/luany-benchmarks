@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1e67f3bb63c248447eb111f62dde997",
+    "content-hash": "e2d19b5534dcf7d21b0263186b7a8a3c",
     "packages": [
         {
             "name": "doctrine/lexer",
@@ -212,16 +212,16 @@
         },
         {
             "name": "luany/core",
-            "version": "v1.4.0",
+            "version": "v1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/luany-ecosystem/luany-core.git",
-                "reference": "b2fd1af0d051b17dd9ca9780a96c876ee2e7d56c"
+                "reference": "e1e73399417e5f69b65bde7aec28263beca932e8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/luany-ecosystem/luany-core/zipball/b2fd1af0d051b17dd9ca9780a96c876ee2e7d56c",
-                "reference": "b2fd1af0d051b17dd9ca9780a96c876ee2e7d56c",
+                "url": "https://api.github.com/repos/luany-ecosystem/luany-core/zipball/e1e73399417e5f69b65bde7aec28263beca932e8",
+                "reference": "e1e73399417e5f69b65bde7aec28263beca932e8",
                 "shasum": ""
             },
             "require": {
@@ -271,22 +271,22 @@
             ],
             "support": {
                 "issues": "https://github.com/luany-ecosystem/luany-core/issues",
-                "source": "https://github.com/luany-ecosystem/luany-core/tree/v1.4.0"
+                "source": "https://github.com/luany-ecosystem/luany-core/tree/v1.5.0"
             },
-            "time": "2026-11-16T08:07:43+00:00"
+            "time": "2026-12-27T19:19:32+00:00"
         },
         {
             "name": "luany/database",
-            "version": "v1.11.0",
+            "version": "v1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/luany-ecosystem/luany-database.git",
-                "reference": "42772e81ae8c330b3da905291d7b1a8dedba4b65"
+                "reference": "5a6973604751ca8aec969a04d610b4ccb8814a96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/luany-ecosystem/luany-database/zipball/42772e81ae8c330b3da905291d7b1a8dedba4b65",
-                "reference": "42772e81ae8c330b3da905291d7b1a8dedba4b65",
+                "url": "https://api.github.com/repos/luany-ecosystem/luany-database/zipball/5a6973604751ca8aec969a04d610b4ccb8814a96",
+                "reference": "5a6973604751ca8aec969a04d610b4ccb8814a96",
                 "shasum": ""
             },
             "require": {
@@ -328,26 +328,26 @@
             ],
             "support": {
                 "issues": "https://github.com/luany-ecosystem/luany-database/issues",
-                "source": "https://github.com/luany-ecosystem/luany-database/tree/v1.11.0"
+                "source": "https://github.com/luany-ecosystem/luany-database/tree/v1.12.0"
             },
-            "time": "2026-12-27T15:01:22+00:00"
+            "time": "2026-12-27T19:18:09+00:00"
         },
         {
             "name": "luany/framework",
-            "version": "v1.16.0",
+            "version": "v1.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/luany-ecosystem/luany-framework.git",
-                "reference": "a1d75f1e4cd937cce328b3058c61faee4d8a095c"
+                "reference": "638b4fba1c090bc43d568940c7d29714a2b24c6c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/luany-ecosystem/luany-framework/zipball/a1d75f1e4cd937cce328b3058c61faee4d8a095c",
-                "reference": "a1d75f1e4cd937cce328b3058c61faee4d8a095c",
+                "url": "https://api.github.com/repos/luany-ecosystem/luany-framework/zipball/638b4fba1c090bc43d568940c7d29714a2b24c6c",
+                "reference": "638b4fba1c090bc43d568940c7d29714a2b24c6c",
                 "shasum": ""
             },
             "require": {
-                "luany/core": "^1.2",
+                "luany/core": "^1.5",
                 "luany/lte": "^1.4",
                 "php": ">=8.2",
                 "psr/container": "^2.0",
@@ -356,8 +356,12 @@
                 "vlucas/phpdotenv": "^5.6"
             },
             "require-dev": {
+                "luany/database": "^1.12",
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^11.0"
+            },
+            "suggest": {
+                "luany/database": "Automatic page cache invalidation (^1.12): pages are forgotten when the data they show changes"
             },
             "type": "library",
             "autoload": {
@@ -392,9 +396,9 @@
             ],
             "support": {
                 "issues": "https://github.com/luany-ecosystem/luany-framework/issues",
-                "source": "https://github.com/luany-ecosystem/luany-framework/tree/v1.16.0"
+                "source": "https://github.com/luany-ecosystem/luany-framework/tree/v1.17.0"
             },
-            "time": "2026-12-27T15:02:58+00:00"
+            "time": "2026-12-27T19:32:26+00:00"
         },
         {
             "name": "luany/lte",

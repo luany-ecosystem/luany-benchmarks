@@ -26,4 +26,30 @@ class BenchController extends Controller
 
         return view('bench', ['items' => $items]);
     }
+
+    /** How many times shop() and items() really ran (bin/page-cache.php checks it). */
+    public static int $renders = 0;
+
+    /** A typical listing: a page of items, the total and a "most expensive" box, in the skeleton layout. */
+    public function shop(int $n): string
+    {
+        self::$renders++;
+        $items = fn (): QueryBuilder => (new QueryBuilder(app('connection')))->table('items');
+
+        return view('shop', [
+            'n'     => $n,
+            'items' => $items()->where('id', '>', $n * 20)->orderBy('id')->limit(20)->get(),
+            'total' => $items()->count(),
+            'top'   => $items()->orderBy('price', 'desc')->limit(5)->get(),
+        ]);
+    }
+
+    /** A trivial page: 20 rows from one query, no layout and no session. */
+    public function items(int $n): string
+    {
+        self::$renders++;
+        $items = (new QueryBuilder(app('connection')))->table('items')->where('id', '>', $n * 20)->orderBy('id')->limit(20)->get();
+
+        return view('bench', ['items' => $items]);
+    }
 }
